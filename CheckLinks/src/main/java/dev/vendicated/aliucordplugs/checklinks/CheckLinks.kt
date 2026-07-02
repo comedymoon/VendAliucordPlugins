@@ -150,7 +150,7 @@ class CheckLinks : Plugin() {
                     val apiKey = settings.getString("apiKey", "")
 
                     if (apiKey.isEmpty()) {
-                        content = "Failed to check URL $url. You didn't fill your API keys in."
+                        content = "You didn't fill your API keys in! Failed to check $url."
                     } else {
                         try {
                             data = checkLink(url, apiKey)
@@ -168,7 +168,7 @@ class CheckLinks : Plugin() {
                             val malicious = counts[1] + counts[2]
                             if (malicious > 0) {
                                 val builder = SpannableStringBuilder()
-                                builder.append("URL $url is ${if (malicious > 2) "likely" else "possibly"} malicious. ")
+                                builder.append("$url is ${if (malicious > 2) "likely" else "possibly"} malicious. ")
                                 val startColor = builder.length
                                 builder.append("$malicious")
                                 val endColor = builder.length
@@ -182,11 +182,11 @@ class CheckLinks : Plugin() {
                                 )
                                 content = builder
                             } else {
-                                content = "URL $url is either safe or too new to be flagged."
+                                content = "$url is either safe or too new to be flagged."
                             }
                         } catch (th: Throwable) {
                             Logger("[CheckLinks]").error("Failed to check link $url", th)
-                            content = "Failed to check URL $url. Proceed at your own risk."
+                            content = "Failed to check $url. Proceed at your own risk."
                         }
                     }
 
@@ -262,7 +262,7 @@ class CheckLinks : Plugin() {
                     val apiKey = settings.getString("apiKey", "")
 
                     if (apiKey.isEmpty()) {
-                        content = "Failed to check URL $url. You didn't fill your API keys in."
+                        content = "Failed to check $url. You didn't fill your API keys in."
                     } else {
                         try {
                             data = checkLink(url, apiKey)
@@ -292,7 +292,7 @@ class CheckLinks : Plugin() {
                                 }
                                 
                                 val builder = SpannableStringBuilder()
-                                builder.append("URL $url is $likelihood malicious. ")
+                                builder.append("$url is $likelihood malicious. ")
                                 
                                 val startColor = builder.length
                                 builder.append("$malicious")
@@ -309,11 +309,11 @@ class CheckLinks : Plugin() {
                                 )
                                 content = builder
                             } else {
-                                content = "URL $url is either safe or too new to be flagged."
+                                content = "$url is either safe or too new to be flagged."
                             }
                         } catch (th: Throwable) {
                             Logger("[CheckLinks]").error("Failed to check link $url", th)
-                            content = "Failed to check URL $url. Proceed at your own risk."
+                            content = "Failed to check $url. Proceed at your own risk."
                         }
                     }
 
